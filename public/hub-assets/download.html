@@ -85,9 +85,9 @@
           <div class="dl-spec">
             <dl class="file-info">
               <dt>員工版本</dt>
-              <dd>1.0.9 · Windows x64</dd>
+              <dd>1.1.0 · Windows x64</dd>
               <dt>安裝檔大小</dt>
-              <dd>81.75 KiB（83,712 位元組）</dd>
+              <dd>2.71 MiB（2,840,320 位元組）</dd>
               <dt>更新日期</dt>
               <dd>2026 年 12 月 28 日</dd>
               <dt>數位簽章</dt>
@@ -99,16 +99,14 @@
         <div class="dl-panel">
           <div class="eyebrow">ACCOUNTING HUB <span></span> 員工入口</div>
           <h2 id="choice">選擇使用方式</h2>
-          <p>
-            用公司的 Accounting Hub 帳號登入，換電腦也能接續處理同一筆單據。
-          </p>
+          <p>用公司開通的 Email 登入，換電腦也能接續處理同一筆單據。</p>
           <div id="access">
             <a
               class="btn blue"
               id="windows"
               href="https://accounting-hub-employee.vercel.app/windows/AccountingHub-Setup.exe"
               rel="noreferrer"
-              ><i data-i="win"></i>下載 Windows 版</a
+              ><i data-i="win"></i>下載 Windows 桌面版</a
             >
             <a
               class="btn"
@@ -143,8 +141,8 @@
               <option value="unknown">不確定系統類型</option>
             </select>
             <p id="compat" role="status">
-              Windows 安裝檔適用於 x64。會從開始功能表以 Edge
-              視窗開啟線上工作區，沒有 Edge 時改用預設瀏覽器。
+              桌面版適用於 Windows x64，需要 WebView2 Runtime
+              與網路連線。安裝後從開始功能表開啟，使用獨立視窗、檔案選擇器及系統更新。
             </p>
           </details>
           <details>
@@ -158,7 +156,7 @@
               >Get-FileHash -Algorithm SHA256 -LiteralPath
               '.\AccountingHub-Setup.exe'</code
             ><code
-              >E120090DE3B7DFF269BEBD77F33ABDA02C6ADBF68CEFD98220541BAFE1A40C71</code
+              >C19531ED036BE7D37BBD21D25BCE8CE6FD880305182B56DBDAC32BB23B869465</code
             >
             <p>
               若 Windows
@@ -193,8 +191,9 @@
           <li>
             <h3>開啟工作區</h3>
             <p>
-              可直接在瀏覽器使用，或從 Edge 網址列安裝 PWA。選擇 Windows
-              版時請先核對檔案，安裝後可從開始功能表開啟。
+              桌面版請執行安裝檔，選擇「安裝並建立捷徑」，再按「開啟 Accounting
+              Hub」。使用 1.0.9
+              的同仁也請重新安裝一次。網頁版可直接開啟，或從瀏覽器安裝 PWA。
             </p>
           </li>
         </ol>
