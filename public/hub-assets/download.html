@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="使用 Accounting Hub 網頁版，或取得 Windows x64 試用版。查看啟用步驟、檔案大小與簽章資訊。"
+      content="使用 Accounting Hub 網頁版，或取得 Windows x64 員工版。查看啟用步驟、檔案大小與簽章資訊。"
     />
     <meta
       http-equiv="Content-Security-Policy"
@@ -29,7 +29,7 @@
     <meta property="og:title" content="Windows 下載與網頁版 | Accounting Hub" />
     <meta
       property="og:description"
-      content="使用 Accounting Hub 網頁版，或取得 Windows x64 試用版。查看啟用步驟、檔案大小與簽章資訊。"
+      content="使用 Accounting Hub 網頁版，或取得 Windows x64 員工版。查看啟用步驟、檔案大小與簽章資訊。"
     />
     <meta
       property="og:image"
@@ -84,10 +84,10 @@
           </div>
           <div class="dl-spec">
             <dl class="file-info">
-              <dt>試用版本</dt>
-              <dd>E08 · Windows x64</dd>
+              <dt>員工版本</dt>
+              <dd>1.0.9 · Windows x64</dd>
               <dt>安裝檔大小</dt>
-              <dd>11.28 KiB（11,552 位元組）</dd>
+              <dd>81.75 KiB（83,712 位元組）</dd>
               <dt>更新日期</dt>
               <dd>2026 年 12 月 28 日</dd>
               <dt>數位簽章</dt>
@@ -97,28 +97,40 @@
           </div>
         </div>
         <div class="dl-panel">
-          <div class="eyebrow">ACCOUNTING HUB <span></span> 受邀試用</div>
+          <div class="eyebrow">ACCOUNTING HUB <span></span> 員工入口</div>
           <h2 id="choice">選擇使用方式</h2>
           <p>
-            兩個版本共用同一個線上工作區，需通過 Vercel
-            驗證。試用時請只用虛構資料。
+            用公司的 Accounting Hub 帳號登入，換電腦也能接續處理同一筆單據。
           </p>
-          <div id="access" hidden>
-            <a class="btn blue" id="windows" rel="noreferrer"
+          <div id="access">
+            <a
+              class="btn blue"
+              id="windows"
+              href="https://accounting-hub-employee.vercel.app/windows/AccountingHub-Setup.exe"
+              rel="noreferrer"
               ><i data-i="win"></i>下載 Windows 版</a
             >
-            <a class="btn" id="pwa" rel="noreferrer"
+            <a
+              class="btn"
+              id="pwa"
+              href="https://accounting-hub-employee.vercel.app/"
+              rel="noreferrer"
               >開啟網頁版（PWA）<i data-i="arrow"></i
             ></a>
             <div class="dl-start">
               第一次使用？
-              <a id="enrollment" rel="noreferrer"
-                >領取試用帳號 <i data-i="right"></i
+              <a
+                id="enrollment"
+                href="https://accounting-hub-employee.vercel.app/activate"
+                rel="noreferrer"
+                >啟用公司帳號 <i data-i="right"></i
               ></a>
             </div>
           </div>
-          <p id="window" role="status">請啟用 JavaScript 查看本輪試用狀態。</p>
-          <a class="btn" id="fallback" href="/accounting-hub#demo"
+          <p id="window" role="status">
+            尚未取得啟用碼？請聯絡公司帳號管理員。
+          </p>
+          <a class="btn" id="fallback" hidden href="/accounting-hub#demo"
             >探索系統示範 <i data-i="arrow"></i
           ></a>
           <details id="system">
@@ -138,15 +150,15 @@
           <details>
             <summary>核對簽章與 SHA-256</summary>
             <p>
-              檔名為 <b>AccountingHub-E08-Setup.exe</b>。請在「內容 →
-              數位簽章」核對自簽名稱
-              <b>Accounting Hub Employee Preview E08</b>，再比對下方 SHA-256。
+              檔名為 <b>AccountingHub-Setup.exe</b>。請在「內容 →
+              數位簽章」核對自簽名稱 <b>Accounting Hub Employee</b>，再比對下方
+              SHA-256。
             </p>
             <code
               >Get-FileHash -Algorithm SHA256 -LiteralPath
-              '.\AccountingHub-E08-Setup.exe'</code
+              '.\AccountingHub-Setup.exe'</code
             ><code
-              >24203E9F3764F451DC3F47EE2D7D4BDEF7E12D8480336310C83766F2F6052CEF</code
+              >E120090DE3B7DFF269BEBD77F33ABDA02C6ADBF68CEFD98220541BAFE1A40C71</code
             >
             <p>
               若 Windows
@@ -159,14 +171,16 @@
         <div>
           <div class="eyebrow">GET STARTED <span></span> 使用指南</div>
           <h2>第一次使用<br />Accounting Hub</h2>
-          <p>使用你自己的試用帳號。換電腦時，使用原帳號登入即可。</p>
+          <p>
+            只需啟用一次。每次登入都要使用密碼與驗證器，請勿與他人共用帳號。
+          </p>
         </div>
         <ol class="steps">
           <li>
-            <h3>領取帳號</h3>
+            <h3>向管理員申請帳號</h3>
             <p>
-              點選「領取試用帳號」，通過 Vercel
-              驗證後選擇角色。記下帳號，複製一次性啟用碼，在 15 分鐘內啟用。
+              請管理員確認職務並提供公司帳號與一次性啟用碼。領到後，請在 15
+              分鐘內點選「啟用公司帳號」。
             </p>
           </li>
           <li>
@@ -186,17 +200,17 @@
         </ol>
       </section>
       <section class="wrap release">
-        <h2>試用說明</h2>
+        <h2>使用說明</h2>
         <details>
-          <summary>如何試一張跨部門簽呈？</summary>
+          <summary>送出簽呈後，主管如何查看？</summary>
           <p>
-            兩位試用者分別選擇承辦與主管，在「我的簽名」儲存測試筆跡。承辦送出一張零元簽呈，主管就能在簽核中心查看、核准或退回。
+            請先在「我的簽名」儲存個人簽名。承辦送出簽呈後，主管可從自己的簽核中心查看、核准或退回。
           </p>
         </details>
         <details>
-          <summary>沒有存取權或試用已結束？</summary>
+          <summary>啟用碼逾時或更換手機？</summary>
           <p>
-            請向邀請你的管理員確認資格與開放時間。也可以直接<a
+            請聯絡公司管理員核對身分，重新取得啟用碼。也可以直接<a
               href="/accounting-hub#demo"
               >探索互動示範</a
             >，不需登入。
@@ -205,8 +219,8 @@
         <details>
           <summary>Windows 提示無法驗證發行者？</summary>
           <p>
-            此輪安裝檔採用自簽憑證。請停止安裝並改用網頁版，無須變更 SmartScreen
-            或安裝任何憑證。
+            Windows 安裝檔採用自簽憑證。請停止安裝並改用網頁版，無須變更
+            SmartScreen 或安裝任何憑證。
           </p>
         </details>
       </section>

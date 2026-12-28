@@ -36,7 +36,10 @@ test("only public site assets are packaged, never a desktop installer or source 
     assert.ok(html.includes("https://www.mnemox.ai" + path + '"'));
     assert.ok(html.includes("connect-src 'none'"));
     assert.doesNotMatch(
-      html,
+      html.replace(
+        'href="https://accounting-hub-employee.vercel.app/windows/AccountingHub-Setup.exe"',
+        "",
+      ),
       /<(form|iframe)\b|\shref="[^"]*\.(exe|msi|zip)|\sdownload(?:\s|=|>)/i,
     );
     for (const [, asset] of html.matchAll(
@@ -45,24 +48,30 @@ test("only public site assets are packaged, never a desktop installer or source 
       assert.ok(allowed.includes(asset), asset);
   }
   const download = read("download.html");
-  assert.match(download, /id="access" hidden/);
-  assert.match(download, /11,552 位元組/);
+  assert.match(download, /id="access">/);
+  assert.match(download, /83,712 位元組/);
   assert.ok(
     download.includes(
-      "24203E9F3764F451DC3F47EE2D7D4BDEF7E12D8480336310C83766F2F6052CEF",
+      "E120090DE3B7DFF269BEBD77F33ABDA02C6ADBF68CEFD98220541BAFE1A40C71",
     ),
   );
   const js = read("download.js");
-  assert.deepEqual(js.match(/https:\/\/[^"]+/g), [
-    "https://accounting-hub-pilot-e1e9tu56g-source-code.vercel.app/",
-    "https://accounting-hub-pilot-jawq34nhb-source-code.vercel.app/",
+  const links = [
+    ...download.matchAll(/id="(windows|pwa|enrollment)"\s+href="([^"]+)"/g),
+  ].map((m) => [m[1], m[2]]);
+  assert.deepEqual(links, [
+    [
+      "windows",
+      "https://accounting-hub-employee.vercel.app/windows/AccountingHub-Setup.exe",
+    ],
+    ["pwa", "https://accounting-hub-employee.vercel.app/"],
+    ["enrollment", "https://accounting-hub-employee.vercel.app/activate"],
   ]);
-  assert.ok(js.includes('file: "AccountingHub-E08-Setup.exe"'));
-  assert.ok(js.includes('end: "2026-12-29T17:42:00+08:00"'));
   assert.doesNotMatch(
-    js,
-    /_vercel_share|bypass|[?&]token|location\.(?:search|hash)|fetch\(/i,
+    download + js,
+    /accounting-hub-pilot|E08|試用|Date\.now|Date\.parse|_vercel_share|bypass|[?&]token|location\.(?:search|hash)|fetch\(/i,
   );
+  assert.doesNotMatch(js, /https?:|\.href|setAttribute/);
 });
 
 const manifest = new URL(
