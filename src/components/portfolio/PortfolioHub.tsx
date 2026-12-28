@@ -20,7 +20,7 @@ const METRICS_ITEMS: { value: number | string; labelKey: TranslationKey }[] = [
 ];
 
 export function PortfolioHub() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   return (
@@ -69,6 +69,27 @@ export function PortfolioHub() {
             </ScrollReveal>
           ))}
         </div>
+      </section>
+
+      <section className="mb-20 grid items-center gap-7 rounded-2xl border border-border bg-bg-card p-6 md:grid-cols-2 md:p-10">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-widest text-cyan">
+            {lang === 'zh' ? '企業財務 · 互動原型' : 'Enterprise finance · Interactive prototype'}
+          </p>
+          <h2 className="my-4 font-display text-3xl font-bold">Accounting Hub</h2>
+          <p className="mb-6 leading-relaxed text-txt-dim">
+            {lang === 'zh'
+              ? '探索八個部門與管理工作台，跟著一筆演出費，看經紀、法務與會計如何交接。'
+              : 'Explore eight workspaces and follow a performance fee from contract review to reconciliation in an interactive, synthetic case study.'}
+          </p>
+          <div className="flex flex-wrap gap-6 font-semibold text-cyan">
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Static HTML rewrite requires a document navigation outside the app router. */}
+            <a href="/portfolio/accounting-hub">{lang === 'zh' ? '設計案例' : 'Case study (中文)'} →</a>
+            <a href="/accounting-hub">{lang === 'zh' ? '產品官網' : 'Product (中文)'} →</a>
+          </div>
+        </div>
+        <div role="img" aria-label="Accounting Hub" className="aspect-[1200/630] rounded-xl bg-white bg-contain bg-center bg-no-repeat"
+          style={{ backgroundImage: 'url(/hub-assets/share.png)' }} />
       </section>
 
       {/* Secondary Projects */}

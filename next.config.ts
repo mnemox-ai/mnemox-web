@@ -1,6 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Standalone, public pages. Avoid inheriting the trading app's layout or scripts.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/accounting-hub", destination: "/hub-assets/index.html" },
+        { source: "/accounting-hub/download", destination: "/hub-assets/download.html" },
+        { source: "/portfolio/accounting-hub", destination: "/hub-assets/case.html" },
+      ],
+    };
+  },
   async headers() {
     return [
       {
