@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="使用 Accounting Hub 網頁版，或取得 Windows x64 試用版。查看啟用步驟、檔案大小與簽章資訊。"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    />
+    <title>Windows 下載與網頁版 | Accounting Hub</title>
+    <link rel="icon" href="/hub-assets/mark.svg" />
+    <link rel="stylesheet" href="/hub-assets/style.css" />
+    <script src="/hub-assets/icons.js" defer></script>
+    <script src="/hub-assets/download.js" defer></script>
+    <link
+      rel="canonical"
+      href="https://www.mnemox.ai/accounting-hub/download"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta
+      property="og:url"
+      content="https://www.mnemox.ai/accounting-hub/download"
+    />
+    <meta property="og:title" content="Windows 下載與網頁版 | Accounting Hub" />
+    <meta
+      property="og:description"
+      content="使用 Accounting Hub 網頁版，或取得 Windows x64 試用版。查看啟用步驟、檔案大小與簽章資訊。"
+    />
+    <meta
+      property="og:image"
+      content="https://www.mnemox.ai/hub-assets/share.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#choice">跳至使用方式</a>
+    <header>
+      <div class="wrap row">
+        <div class="identity">
+          <a href="https://www.mnemox.ai/" aria-label="Mnemox AI 官網"
+            ><img src="/hub-assets/mnemox-logo.webp" alt="Mnemox AI" /></a
+          ><a href="/accounting-hub#top">Accounting Hub</a>
+        </div>
+        <nav id="nav">
+          <a href="/accounting-hub#top">產品概覽</a
+          ><a href="/accounting-hub#demo">系統導覽</a
+          ><a href="/accounting-hub#workflow">跨部門協作</a
+          ><a href="/accounting-hub#faq">常見問題</a>
+        </nav>
+        <a class="case-link row" href="/accounting-hub/download"
+          >下載中心
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5" /></svg
+        ></a>
+        <button
+          class="menu"
+          aria-controls="nav"
+          aria-expanded="false"
+          aria-label="選單"
+        >
+          <i data-i="menu"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="download wrap" aria-labelledby="download-title">
+        <div class="dl-intro">
+          <div class="dl-heading">
+            <img src="/hub-assets/desktop.ico" width="72" height="72" alt="" />
+            <h1 id="download-title">下載中心</h1>
+            <p>Accounting Hub <span>／</span> Windows 與網頁版</p>
+          </div>
+          <div class="dl-spec">
+            <dl class="file-info">
+              <dt>試用版本</dt>
+              <dd>E08 · Windows x64</dd>
+              <dt>安裝檔大小</dt>
+              <dd>11.28 KiB（11,552 位元組）</dd>
+              <dt>更新日期</dt>
+              <dd>2026 年 12 月 28 日</dd>
+              <dt>數位簽章</dt>
+              <dd>自簽，未獲 Windows 信任</dd>
+            </dl>
+            <a href="#install">安裝與登入指南 <i data-i="down"></i></a>
+          </div>
+        </div>
+        <div class="dl-panel">
+          <div class="eyebrow">ACCOUNTING HUB <span></span> 受邀試用</div>
+          <h2 id="choice">選擇使用方式</h2>
+          <p>
+            兩個版本共用同一個線上工作區，需通過 Vercel
+            驗證。試用時請只用虛構資料。
+          </p>
+          <div id="access" hidden>
+            <a class="btn blue" id="windows" rel="noreferrer"
+              ><i data-i="win"></i>下載 Windows 版</a
+            >
+            <a class="btn" id="pwa" rel="noreferrer"
+              >開啟網頁版（PWA）<i data-i="arrow"></i
+            ></a>
+            <div class="dl-start">
+              第一次使用？
+              <a id="enrollment" rel="noreferrer"
+                >領取試用帳號 <i data-i="right"></i
+              ></a>
+            </div>
+          </div>
+          <p id="window" role="status">請啟用 JavaScript 查看本輪試用狀態。</p>
+          <a class="btn" id="fallback" href="/accounting-hub#demo"
+            >探索系統示範 <i data-i="arrow"></i
+          ></a>
+          <details id="system">
+            <summary>系統需求與相容性</summary>
+            <label for="platform">你的系統類型</label>
+            <select id="platform">
+              <option value="x64">Windows · x64</option>
+              <option value="arm">Windows · ARM64</option>
+              <option value="other">其他系統</option>
+              <option value="unknown">不確定系統類型</option>
+            </select>
+            <p id="compat" role="status">
+              Windows 安裝檔適用於 x64。會從開始功能表以 Edge
+              視窗開啟線上工作區，沒有 Edge 時改用預設瀏覽器。
+            </p>
+          </details>
+          <details>
+            <summary>核對簽章與 SHA-256</summary>
+            <p>
+              檔名為 <b>AccountingHub-E08-Setup.exe</b>。請在「內容 →
+              數位簽章」核對自簽名稱
+              <b>Accounting Hub Employee Preview E08</b>，再比對下方 SHA-256。
+            </p>
+            <code
+              >Get-FileHash -Algorithm SHA256 -LiteralPath
+              '.\AccountingHub-E08-Setup.exe'</code
+            ><code
+              >24203E9F3764F451DC3F47EE2D7D4BDEF7E12D8480336310C83766F2F6052CEF</code
+            >
+            <p>
+              若 Windows
+              顯示安全警示或資料不符，請停止安裝，改用網頁版。請勿變更電腦的安全或信任設定。
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="install" class="wrap duo">
+        <div>
+          <div class="eyebrow">GET STARTED <span></span> 使用指南</div>
+          <h2>第一次使用<br />Accounting Hub</h2>
+          <p>使用你自己的試用帳號。換電腦時，使用原帳號登入即可。</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>領取帳號</h3>
+            <p>
+              點選「領取試用帳號」，通過 Vercel
+              驗證後選擇角色。記下帳號，複製一次性啟用碼，在 15 分鐘內啟用。
+            </p>
+          </li>
+          <li>
+            <h3>設定密碼與驗證器</h3>
+            <p>
+              在啟用頁輸入帳號及啟用碼。請在 5
+              分鐘內綁定驗證器並設定密碼，登入時使用下一組六位數驗證碼。
+            </p>
+          </li>
+          <li>
+            <h3>開啟工作區</h3>
+            <p>
+              可直接在瀏覽器使用，或從 Edge 網址列安裝 PWA。選擇 Windows
+              版時請先核對檔案，安裝後可從開始功能表開啟。
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section class="wrap release">
+        <h2>試用說明</h2>
+        <details>
+          <summary>如何試一張跨部門簽呈？</summary>
+          <p>
+            兩位試用者分別選擇承辦與主管，在「我的簽名」儲存測試筆跡。承辦送出一張零元簽呈，主管就能在簽核中心查看、核准或退回。
+          </p>
+        </details>
+        <details>
+          <summary>沒有存取權或試用已結束？</summary>
+          <p>
+            請向邀請你的管理員確認資格與開放時間。也可以直接<a
+              href="/accounting-hub#demo"
+              >探索互動示範</a
+            >，不需登入。
+          </p>
+        </details>
+        <details>
+          <summary>Windows 提示無法驗證發行者？</summary>
+          <p>
+            此輪安裝檔採用自簽憑證。請停止安裝並改用網頁版，無須變更 SmartScreen
+            或安裝任何憑證。
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap row">
+        <div class="identity">
+          <a href="https://www.mnemox.ai/" aria-label="Mnemox AI 官網"
+            ><img src="/hub-assets/mnemox-logo.webp" alt="Mnemox AI" /></a
+          ><a href="/accounting-hub">Accounting Hub</a>
+        </div>
+        <span>© 2026 Mnemox AI</span
+        ><a href="/accounting-hub/download">下載中心</a
+        ><a href="/portfolio/accounting-hub"
+          >品牌與設計案例 <i data-i="up"></i
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

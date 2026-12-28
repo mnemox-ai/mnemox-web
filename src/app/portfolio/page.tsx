@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import { PortfolioHub } from '@/components/portfolio/PortfolioHub';
 
 export const metadata: Metadata = {
-  title: 'Portfolio — AI Trading Systems Built on Real Capital | Mnemox AI',
+  title: 'Portfolio — Trading Systems and Finance Products | Mnemox AI',
   description:
-    'Explore Mnemox AI shipped systems: TradeMemory Protocol (1,514 tests), NexusOS AI War Room, and NG_Gold multi-strategy EA. Open source tools, with the validation limits documented in each repo.',
+    'Explore Accounting Hub, an enterprise operations prototype, and Mnemox AI systems including TradeMemory Protocol (1,514 tests), NexusOS AI War Room, and NG_Gold multi-strategy EA. Open source tools, with the validation limits documented in each repo.',
   openGraph: {
     title: 'Portfolio — Mnemox AI',
     description:
-      'Open-source AI trading tools. 1,510+ tests. Limitations documented in-repo.',
+      'Explore Accounting Hub and Mnemox AI’s trading tools. See product demos, case studies and validation limits.',
     url: 'https://www.mnemox.ai/portfolio',
     images: [{ url: '/assets/og-home.png', width: 1200, height: 630 }],
   },
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Portfolio — Mnemox AI',
     description:
-      'Open-source AI trading tools. 1,510+ tests. Limitations documented in-repo.',
+      'Explore Accounting Hub and Mnemox AI’s trading tools. See product demos, case studies and validation limits.',
     images: ['/assets/og-home.png'],
   },
   alternates: { canonical: 'https://www.mnemox.ai/portfolio' },
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
       '@type': 'CollectionPage',
       name: 'Mnemox AI Portfolio',
       description:
-        'AI trading systems built by Mnemox AI: TradeMemory Protocol, NexusOS, and NG_Gold.',
+        'Trading and enterprise software from Mnemox AI, including Accounting Hub, TradeMemory Protocol, NexusOS and NG_Gold.',
       url: 'https://www.mnemox.ai/portfolio',
       author: {
         '@type': 'Organization',

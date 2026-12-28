@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="探索 Accounting Hub 集團營運平台。走進財會、經紀、法務等八個工作台，從同一件演出案體驗跨部門簽核、付款追蹤與對帳。"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    />
+    <title>Accounting Hub — 集團營運管理平台 | Mnemox AI</title>
+    <link rel="icon" href="/hub-assets/mark.svg" />
+    <link rel="stylesheet" href="/hub-assets/style.css" />
+    <script src="/hub-assets/icons.js" defer></script>
+    <script src="/hub-assets/city.js" defer></script>
+    <script src="/hub-assets/app.js" defer></script>
+    <link rel="canonical" href="https://www.mnemox.ai/accounting-hub" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:url" content="https://www.mnemox.ai/accounting-hub" />
+    <meta
+      property="og:title"
+      content="Accounting Hub — 集團營運管理平台 | Mnemox AI"
+    />
+    <meta
+      property="og:description"
+      content="探索 Accounting Hub 集團營運平台。走進財會、經紀、法務等八個工作台，從同一件演出案體驗跨部門簽核、付款追蹤與對帳。"
+    />
+    <meta
+      property="og:image"
+      content="https://www.mnemox.ai/hub-assets/share.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#demo">跳至系統導覽</a>
+    <header>
+      <div class="wrap row">
+        <div class="identity">
+          <a href="https://www.mnemox.ai/" aria-label="Mnemox AI 官網"
+            ><img src="/hub-assets/mnemox-logo.webp" alt="Mnemox AI" /></a
+          ><a href="#top">Accounting Hub</a>
+        </div>
+        <nav id="nav">
+          <a href="#top" class="active">產品概覽</a><a href="#demo">系統導覽</a
+          ><a href="#workflow">跨部門協作</a><a href="#faq">常見問題</a>
+        </nav>
+        <a class="case-link row" href="/accounting-hub/download"
+          >下載中心
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5" /></svg
+        ></a>
+        <button
+          class="menu"
+          aria-controls="nav"
+          aria-expanded="false"
+          aria-label="選單"
+        >
+          <i data-i="menu"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero wrap">
+        <div class="intro">
+          <div class="eyebrow">集團營運管理平台</div>
+          <h1>一個集團。<br /><em>一套營運中樞。</em></h1>
+          <p>
+            每個部門都有自己的工作台。從案件、合約到財務會計，每筆業務的進度都能追溯。
+          </p>
+          <div class="actions">
+            <a class="btn blue" href="#demo"
+              >探索各系統 <i data-i="arrow"></i
+            ></a>
+            <a class="btn" href="#workflow" id="watch"
+              ><i data-i="play"></i>播放導覽</a
+            >
+          </div>
+          <div class="note">
+            <i data-i="win"></i>Windows x64 <s></s> 網頁版 PWA
+            <s></s> 全站採用合成資料
+          </div>
+        </div>
+        <div class="art">
+          <img
+            src="/hub-assets/city.webp"
+            fetchpriority="high"
+            width="1536"
+            height="1024"
+            alt="帳冊之城，從辦公大樓進入不同系統"
+          />
+          <a href="#demo" class="pin pin-group" data-system="group">集團經營</a>
+          <a href="#demo" class="pin pin-finance" data-system="finance"
+            >財務會計</a
+          >
+          <a href="#demo" class="pin pin-agency" data-system="agency"
+            >經紀管理</a
+          >
+          <a href="#demo" class="pin pin-film" data-system="film">影音製作</a>
+          <button id="motion" aria-label="暫停動畫"></button>
+        </div>
+      </section>
+
+      <section id="demo" aria-label="系統導覽">
+        <div class="wrap">
+          <div class="demo-head row">
+            <h2>系統導覽</h2>
+            <button id="expand" class="row">
+              <i data-i="expand"></i>放大體驗
+            </button>
+          </div>
+          <div id="modules" role="group" aria-label="切換系統"></div>
+          <div id="module-intro" aria-live="polite"></div>
+          <div class="workspace r8" aria-label="合成工作台" tabindex="-1"></div>
+          <div class="under row">
+            <span
+              ><i data-i="pointer"></i
+              >選擇項目查看明細。操作僅限本頁合成資料。</span
+            ><button class="row" id="reset">
+              <i data-i="reset"></i>重設示範
+            </button>
+          </div>
+          <details class="future">
+            <summary>接下來的產品規劃</summary>
+            <div class="roadmap">
+              <article>
+                <b>財會一體化</b>
+                <p>
+                  逐步整合應收應付、科目與傳票、總帳、月結及財務報表。試辦期間，原有會計帳務仍是唯一正式帳源。
+                </p>
+              </article>
+              <article>
+                <b>各部門專屬系統</b>
+                <p>
+                  從經紀案件延伸到藝人檔期、分潤、影音製作預算與人員報支，讓費用能追到對應專案。
+                </p>
+              </article>
+              <article>
+                <b>集團經營分析</b>
+                <p>
+                  串接各公司經核對的財務資料，依公司、部門及專案比較營運表現，追蹤異常與現金流。
+                </p>
+              </article>
+            </div>
+            <p>以上為產品方向，功能與推出時間仍可能調整。</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="workflow">
+        <div class="wrap">
+          <div class="eyebrow">跨部門協作　 /　 合成案例</div>
+          <div class="tour-top row">
+            <h2>跟著一筆演出費，走過六個交接點。</h2>
+            <button id="play-tour" class="row">播放導覽</button>
+          </div>
+          <div class="tour">
+            <div id="chapters" role="group" aria-label="選擇導覽步驟"></div>
+            <div class="tour-right">
+              <div id="story"></div>
+              <div class="tour-controls row">
+                <button id="prev">上一步</button><span id="counter"></span
+                ><button id="next">下一步</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap intro-more" id="security">
+        <div class="eyebrow">權限與紀錄</div>
+        <h2>誰能看、誰能簽，分開管理。</h2>
+        <div class="features">
+          <article>
+            <i data-i="lock"></i>
+            <h3>具名帳號與驗證</h3>
+            <p>
+              在隔離環境演練首次啟用、雙因素驗證與撤權。正式人員仍須由組織核實身分及授權。
+            </p>
+          </article>
+          <article>
+            <i data-i="building"></i>
+            <h3>公司與部門分權</h3>
+            <p>
+              承辦追自己的案件，主管看授權部門。能查看集團總覽，不代表能核准請款、入帳或管理帳號。
+            </p>
+          </article>
+          <article>
+            <i data-i="file"></i>
+            <h3>文件與更正留痕</h3>
+            <p>
+              送審合約與用印回件分開留存。會計更正資料時保留前次依據，重新核對後才可結清。
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="faq" class="wrap duo">
+        <div>
+          <div class="eyebrow">FAQ</div>
+          <h2>常見問題</h2>
+        </div>
+        <div>
+          <details>
+            <summary>哪些功能已經可以使用？</summary>
+            <p>
+              網頁提供合成操作體驗。「隔離試用」功能已有測試環境實作，「原型展示」取自先前獨立原型，「規劃中」用來示意產品方向。正式桌面版尚未公開發行。
+            </p>
+          </details>
+          <details>
+            <summary>會計還需要原本的帳務系統嗎？</summary>
+            <p>
+              需要。現階段由原有系統記帳，出納沿用原付款流程。Hub
+              追蹤簽核、收件與付款依據，並核對原帳傳票，不會代為匯款。
+            </p>
+          </details>
+          <details>
+            <summary>可以帶入公司的資料試用嗎？</summary>
+            <p>
+              這裡只使用虛構的公司、案件與款項，不開放檔案上傳，也不連線到內部系統。重新整理就能還原所有示範。
+            </p>
+          </details>
+          <details>
+            <summary>從哪裡登入或下載？</summary>
+            <p>
+              請至
+              <a href="/accounting-hub/download">下載中心</a>
+              查看試用狀態。獲邀使用者通過驗證後，可開啟網頁版或下載 Windows
+              版。
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="endcap">
+        <div class="wrap row">
+          <div>
+            <h2>開始使用 Accounting Hub</h2>
+            <p>使用網頁版或 Windows 版，接續同一件申請。</p>
+          </div>
+          <a class="btn blue" href="/accounting-hub/download"
+            ><i data-i="win"></i>下載中心</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap row">
+        <div class="identity">
+          <a href="https://www.mnemox.ai/" aria-label="Mnemox AI 官網"
+            ><img src="/hub-assets/mnemox-logo.webp" alt="Mnemox AI" /></a
+          ><a href="#top">Accounting Hub</a>
+        </div>
+        <span>© 2026 Mnemox AI</span
+        ><a href="/accounting-hub/download">下載中心</a
+        ><a href="/portfolio/accounting-hub"
+          >品牌與設計案例 <i data-i="up"></i
+        ></a>
+      </div>
+    </footer>
+    <dialog aria-labelledby="dialog-title">
+      <div class="dialog-top row">
+        <div class="brand">
+          <img src="/hub-assets/desktop.ico" alt="" />Accounting Hub
+        </div>
+        <button aria-label="關閉" id="dismiss" autofocus>
+          <i data-i="x"></i>
+        </button>
+      </div>
+      <div id="dialog-content"></div>
+    </dialog>
+  </body>
+</html>
