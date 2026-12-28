@@ -49,14 +49,14 @@ test("only public site assets are packaged, never a desktop installer or source 
   }
   const download = read("download.html");
   assert.match(download, /id="access">/);
-  assert.match(download, /2,840,320 位元組/);
-  assert.match(download, /1\.1\.0 · Windows x64/);
+  assert.match(download, /2,848,000 位元組/);
+  assert.match(download, /1\.1\.2 · Windows x64/);
   assert.match(download, /WebView2 Runtime/);
   assert.match(download, /安裝並建立捷徑/);
   assert.doesNotMatch(download, /改用預設瀏覽器|以 Edge\s+視窗開啟/);
   assert.ok(
     download.includes(
-      "C19531ED036BE7D37BBD21D25BCE8CE6FD880305182B56DBDAC32BB23B869465",
+      "D3DA5471EC6336C23C3CBF30FBF781F12828E32C88D78817046EA2739B9A15A1",
     ),
   );
   const js = read("download.js");
