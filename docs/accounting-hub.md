@@ -1,13 +1,13 @@
 # Accounting Hub 品牌、官網與 Windows 發行
 
-2026-12-28 · Sean 核准把原品牌官網及下載中心發布到 www.mnemox.ai，下載與 PWA 保持身分驗證。僅供合成資料試用。正式帳務、真人帳號及員工全面發行仍未開通。
+2026-12-28 · 公司核准直接下載 Windows 安裝程式，使用 Accounting Hub 公司帳號登入桌面與網頁版。測試與員工資料區分開。
 
 ## 入口與責任
 
 | 網址（正式站規劃） | 用途 |
 | --- | --- |
 | https://www.mnemox.ai/accounting-hub | Mnemox 字標、可點選的帳冊城市、八個工作台、六步導覽、權限與 FAQ |
-| https://www.mnemox.ai/accounting-hub/download | Windows x64 下載、PWA、領取試用帳號及檔案驗證指南。實際服務在受保護部署 |
+| https://www.mnemox.ai/accounting-hub/download | Windows x64 下載、PWA、啟用公司帳號及檔案驗證指南 |
 | https://www.mnemox.ai/portfolio/accounting-hub | 從既有 /portfolio 的中英文卡片進入繁中案例與 37 秒無聲影片 |
 
 由 Next.js beforeFiles rewrites 對應 public/hub-assets 下的三個 HTML 檔案。沿用官網的 www canonical，確認 apex 導往 www 且保留路徑再對外分享。三頁及專用公開靜態素材無需登入，獨立於 Clerk、交易站 UI 及分析 script。禁止將文件、安裝包、設定、帳戶及 token 放入此公開目錄。原有 dashboard 與 API 仍經原 middleware。案例在動態 slug 前處理，使用原生連結整頁載入。
@@ -38,31 +38,18 @@
 
 英文 Manrope、中文 Noto Sans TC 以本機 WOFF2 子集提供，隨附 OFL。增字後應更新字集並測 fallback。原創主圖採 1536 × 1024，圖內不疊長文。city.js 依同一組座標繪製登階人物、飛機、圖表、窗光及天橋光線。支援手動暫停、系統減少動態、離開可見範圍時停止。分享圖使用 1200 × 630。
 
-## 發行步驟
+## 2026-12-28 員工入口
 
-1. 網站與安裝檔分開放行。先在官網分支執行 npm ci、npm run build、node --test tests/accounting-hub.test.mjs，以 localhost 開啟 production server 驗證。站內原有服務需 Clerk、Supabase、Turso 等環境變數，測試只用隔離值。驗 public 路由不發出登入請求，並回歸 /portfolio、/dashboard、API 與 sitemap。
-2. 取得網站公開授權後走 mnemox-web PR 與 Vercel preview。確認部署保護層、桌機／手機、Open Graph、裸域轉址、HTTP 狀態、下載無檔、登入邊界。合併 main 前核對 Git SHA 和變更範圍。正式域名逐路徑重測，既有監控觀察 404、5xx 與載入錯誤。出錯先將 Vercel 切回上一個驗證過的 deployment。
-3. Windows 候選版採專案規劃的 Tauri 2、NSIS x64。以獨立 App ID、AppData、捷徑和合成環境演練。乾淨機器檢查 Windows 支援版號、WebView2、安裝空間、首次登入、升級、移除、回退及保留資料。多人功能另做雙機、撤權、角色與隔離測試。
-4. 公司核准發行者與憑證後，對主程式及最後產出的安裝檔做 Authenticode 簽章與可信時間戳。CI 用 SignTool verify /pa /all /v /tw，警告或錯誤均停止。核對預期發行者與時間戳，對簽章後的最終檔另算 SHA-256。參考 [Tauri](https://v2.tauri.app/distribute/sign/windows/)、[Microsoft SignTool](https://learn.microsoft.com/en-us/windows/win32/seccrypto/signtool) 與 [SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)。簽章後仍可能出現警示，應停止並交 IT 檢查。
-5. 首發建議只供授權組織。將已核准的檔放私有版本化儲存，另建受保護的伺服器下載端點，逐次檢查帳號、組織、版本、簽章驗證及撤銷狀態，再產生短效 URL。公開頁只呈現核准版本、日期、系統需求、大小、發行者、雜湊與更新說明。資料缺失或過期，維持無檔。當前程式沒有任何可藉 query 或前端開關啟動的下載通道。
-6. 下載故障或撤銷時先關閉伺服器授權、撤下檔案並查驗已發出的網址失效。只回復已驗證且仍受支援的版本。紀錄版本與結果，不記原件、金額、檔名、token 或下載 URL。發行驗收另含拒絕、過期、撤回及監控演練。
+官網的展示資料皆為虛構。三個固定連結分別提供 Windows x64 安裝程式、網頁登入和帳號啟用，無試用倒數。帳號由公司管理員開通，使用者本人設定密碼和驗證器。公開官網不保存或收取身分資料。安裝程式不含公司帳務資料和登入憑證。
 
-## 上線檢查
+| 上線檢查 | 結論 | 本次範圍 |
+| --- | --- | --- |
+| 異常處理 | ✅ | 不支援的架構可改用網頁版。下載服務核對檔案摘要 |
+| 權限 | ✅ | 安裝檔和登入頁公開。工作區在伺服器驗證公司帳號與角色 |
+| 資料保護 | ✅ | 公開資產白名單、獨立資料區、無登入參數或通行憑證 |
+| 資料一致性 | ✅ | 對照公布的 SHA-256 與下載內容，兩端使用相同工作區 |
+| 可觀測性 | 🟡 | 保留部署及 HTTP 紀錄，專屬告警與復原演練待驗 |
 
-| 項目 | 結論 | 本版範圍 |
-|---|---|---|
-| 異常處理 | ✅ | 無安裝檔時維持關閉，無結果和不支援架構皆有說明 |
-| 權限 | ✅ | 三個公開頁無私有功能。原 dashboard 及 API matcher 仍生效。實機登入未驗 |
-| 資料保護 | ✅ | 公開資產白名單、純合成資料、CSP 禁止 connect 和 form 送出 |
-| 資料一致性 | ✅ | 整數計算，付款與原帳分開追蹤，重新整理還原 |
-| 可觀測性 | 🟡 | 本機有 HTTP 與瀏覽器證據。部署後須驗 Vercel logs、404/5xx 警報與撤回演練 |
+員工版 1.0.9 的 Windows 安裝程式有自簽簽章，未建立 Windows 信任。若受阻請用網頁版。發布時核對三個固定網址、SHA-256、大小與版本，執行建置、路由測試及實際瀏覽器操作。撤回官網變更時勿修改資料庫。
 
-官網使用四個城市入口和八個系統頁籤。下載中心僅導向固定的受保護試用入口及工作區，不附通行參數或憑證。案例影片採本機渲染，不預先載入。未簽章安裝包與測試環境檔案未入包。按 web/tests/accounting-hub.test.mjs 核對白名單。
-
-## 2026-12-28 官網上線範圍
-
-E08 的 Windows 安裝器為 11,552 位元組，採用自簽憑證，未建立 Windows 信任。檔案不進此 repo。受邀者經 Vercel 驗證後，方可從受保護的下載服務取得檔案、領取合成帳號及啟用工作區。官網不讀取登入狀態、不提供任何帳密，不啟用正式帳務。受保護服務自身仍執行限時、用量與權限檢查。
-
-此輪入口於 2026-12-29 17:42 台灣時間自動隱藏。用量提前達限時服務可提前結束。靜態頁面只顯示已核准的時段，不能判斷伺服器剩餘用量。新版本同步更新 download.js、download.html 和測試，核對受保護目的地、發行日期、SHA-256、大小與期限。回滾只撤銷本次官網部署，不變更其他產品或資料庫。
-
-pending: 實體雙機與全流程安裝、更新、正式身分及資料復原驗收。
+pending: 實體雙機完整安裝、升級與正式資料復原驗收。
